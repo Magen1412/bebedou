@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>for bebe dou</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,400;1,9..144,600&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night-deep:#0e1442;
+    --night-mid:#1c2a78;
+    --royal:#2f45c5;
+    --periwinkle:#b9c4f2;
+    --cream:#faf6ec;
+    --gold:#e7b563;
+    --gold-soft:#f0d9a8;
+    --ink:#1b1f3b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--night-deep);
+    color:var(--cream);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--gold-soft);color:var(--ink);}
+
+  a{color:inherit;}
+
+  .stars{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,.9), transparent),
+      radial-gradient(1px 1px at 80% 10%, rgba(255,255,255,.7), transparent),
+      radial-gradient(1.5px 1.5px at 60% 70%, rgba(255,255,255,.8), transparent),
+      radial-gradient(1px 1px at 30% 80%, rgba(255,255,255,.6), transparent),
+      radial-gradient(1px 1px at 90% 55%, rgba(255,255,255,.7), transparent),
+      radial-gradient(1.5px 1.5px at 45% 35%, rgba(255,255,255,.9), transparent),
+      radial-gradient(1px 1px at 15% 60%, rgba(255,255,255,.5), transparent),
+      radial-gradient(1px 1px at 70% 90%, rgba(255,255,255,.6), transparent);
+    background-repeat:repeat;
+    background-size:600px 600px;
+    animation:twinkle 6s ease-in-out infinite alternate;
+    opacity:.7;
+  }
+  @keyframes twinkle{ from{opacity:.4;} to{opacity:.85;} }
+
+  section{
+    position:relative; z-index:1;
+    max-width:760px; margin:0 auto;
+    padding:110px 28px;
+  }
+
+  /* HERO */
+  .hero{
+    min-height:100svh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:40px 24px;
+    background:
+      radial-gradient(ellipse at 50% 15%, rgba(233,197,120,.10), transparent 55%),
+      linear-gradient(180deg, var(--night-deep) 0%, var(--night-mid) 60%, var(--royal) 130%);
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--periwinkle); opacity:.8; margin-bottom:22px;
+  }
+  .hero h1{
+    font-family:'Fraunces',serif; font-style:italic; font-weight:400;
+    font-size:clamp(48px,10vw,96px); line-height:1.02; color:var(--cream);
+    letter-spacing:-.01em;
+  }
+  .hero h1 span{ display:block; font-style:normal; font-weight:300; font-size:.32em; color:var(--gold-soft); margin-top:18px; letter-spacing:.02em;}
+  .hero p.tag{
+    margin-top:34px; max-width:440px; font-size:17px; line-height:1.65; color:var(--periwinkle);
+  }
+  .scroll-cue{
+    margin-top:64px; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--gold-soft); opacity:.75;
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+  }
+  .scroll-cue .line{ width:1px; height:34px; background:linear-gradient(var(--gold-soft), transparent); animation:drop 1.8s ease-in-out infinite;}
+  @keyframes drop{ 0%{transform:scaleY(0); transform-origin:top;} 50%{transform:scaleY(1); transform-origin:top;} 51%{transform-origin:bottom;} 100%{transform:scaleY(0); transform-origin:bottom;} }
+
+  /* NOTE SECTION */
+  .note-card{
+    background:var(--cream); color:var(--ink); border-radius:18px;
+    padding:52px 44px; box-shadow:0 30px 70px rgba(0,0,0,.35);
+  }
+  .kicker{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--royal); opacity:.75; margin-bottom:18px;
+  }
+  .note-card h2{
+    font-family:'Fraunces',serif; font-weight:500; font-size:clamp(26px,4vw,34px);
+    line-height:1.25; margin-bottom:20px; color:var(--night-mid);
+  }
+  .note-card p{ font-size:16.5px; line-height:1.8; color:#3a3f5c; max-width:58ch;}
+  .note-card p + p{ margin-top:16px; }
+  .signoff{ margin-top:28px; font-family:'Fraunces',serif; font-style:italic; font-size:19px; color:var(--royal);}
+
+  /* GALLERY */
+  .gallery-head{ text-align:center; margin-bottom:52px; }
+  .gallery-head h2{
+    font-family:'Fraunces',serif; font-style:italic; font-weight:400;
+    font-size:clamp(30px,5vw,44px); color:var(--cream);
+  }
+  .gallery-head p{ color:var(--periwinkle); font-size:14.5px; margin-top:10px; }
+
+  .frame{
+    position:relative; border-radius:14px; overflow:hidden; margin-bottom:70px;
+    box-shadow:0 25px 60px rgba(0,0,0,.45);
+    opacity:0; transform:translateY(28px);
+    transition:opacity .9s ease, transform .9s ease;
+  }
+  .frame.visible{ opacity:1; transform:translateY(0); }
+  .frame img{ width:100%; display:block; }
+  .frame .cap{
+    position:absolute; left:0; right:0; bottom:0;
+    padding:26px 22px 20px;
+    background:linear-gradient(to top, rgba(10,14,50,.85), transparent);
+    font-family:'Fraunces',serif; font-style:italic; font-size:16.5px; color:var(--cream);
+  }
+  .frame:nth-child(even){ margin-left:8%; }
+  .frame:nth-child(odd){ margin-right:8%; }
+  @media(max-width:600px){ .frame:nth-child(even),.frame:nth-child(odd){ margin-left:0; margin-right:0; } }
+
+  /* REASONS */
+  .reasons-head{ text-align:center; margin-bottom:44px; }
+  .reasons-head h2{ font-family:'Fraunces',serif; font-style:italic; font-weight:400; font-size:clamp(28px,5vw,40px);}
+  .reasons-head p{ color:var(--periwinkle); font-size:14.5px; margin-top:10px;}
+  .reason-list{ display:flex; flex-direction:column; gap:14px; }
+  .reason{
+    background:rgba(255,255,255,.05); border:1px solid rgba(233,197,120,.25);
+    border-radius:14px; padding:26px 26px; cursor:pointer;
+    transition:background .3s ease, border-color .3s ease;
+  }
+  .reason:hover{ background:rgba(255,255,255,.09); border-color:rgba(233,197,120,.55); }
+  .reason .r-top{ display:flex; align-items:center; gap:16px; }
+  .reason .num{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--gold-soft); opacity:.8; }
+  .reason .r-title{ font-family:'Fraunces',serif; font-size:19px; color:var(--cream); }
+  .reason .r-body{
+    max-height:0; overflow:hidden; transition:max-height .45s ease, margin-top .45s ease;
+    font-size:15.5px; line-height:1.75; color:var(--periwinkle); margin-top:0;
+  }
+  .reason.open .r-body{ max-height:200px; margin-top:16px; }
+  .reason .r-plus{ margin-left:auto; font-family:'IBM Plex Mono',monospace; color:var(--gold-soft); font-size:20px; transition:transform .3s ease;}
+  .reason.open .r-plus{ transform:rotate(45deg); }
+
+  /* COMFORT CORNER */
+  .comfort{
+    background:linear-gradient(160deg, rgba(47,69,197,.35), rgba(14,20,66,.5));
+    border:1px solid rgba(185,196,242,.2);
+    border-radius:18px; padding:44px 38px;
+  }
+  .comfort h2{ font-family:'Fraunces',serif; font-style:italic; font-weight:400; font-size:clamp(24px,4vw,30px); margin-bottom:8px;}
+  .comfort p.sub{ color:var(--periwinkle); font-size:14.5px; margin-bottom:28px; }
+  .comfort-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media(max-width:520px){ .comfort-grid{ grid-template-columns:1fr; } }
+  .comfort-item{
+    display:flex; gap:12px; align-items:flex-start;
+    background:rgba(255,255,255,.04); border-radius:12px; padding:16px 18px;
+  }
+  .comfort-item .ic{ font-size:20px; line-height:1; margin-top:2px; }
+  .comfort-item .txt strong{ display:block; font-size:14.5px; color:var(--cream); margin-bottom:3px; }
+  .comfort-item .txt span{ font-size:13.5px; color:var(--periwinkle); line-height:1.5; }
+
+  /* HUG BUTTON SIGNATURE ELEMENT */
+  .hug-wrap{ text-align:center; padding:130px 28px 100px; position:relative; z-index:1;}
+  .hug-wrap h2{ font-family:'Fraunces',serif; font-style:italic; font-weight:400; font-size:clamp(26px,5vw,36px); margin-bottom:14px;}
+  .hug-wrap p{ color:var(--periwinkle); font-size:15px; margin-bottom:40px; }
+  .hug-btn{
+    position:relative; border:1px solid var(--gold-soft); background:transparent; color:var(--gold-soft);
+    font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.18em; text-transform:uppercase;
+    padding:20px 38px; border-radius:999px; cursor:pointer;
+    transition:background .3s ease, color .3s ease;
+  }
+  .hug-btn:hover{ background:var(--gold-soft); color:var(--ink); }
+  .hug-btn:focus-visible{ outline:2px solid var(--gold-soft); outline-offset:4px; }
+  .glow{
+    position:fixed; inset:0; z-index:5; pointer-events:none;
+    background:radial-gradient(circle at 50% 60%, rgba(231,181,99,.55), rgba(47,69,197,.25) 45%, transparent 75%);
+    opacity:0; transition:opacity 1.4s ease;
+  }
+  .glow.show{ opacity:1; }
+  .hug-msg{
+    position:fixed; left:50%; top:50%; transform:translate(-50%,-45%);
+    z-index:6; font-family:'Fraunces',serif; font-style:italic; font-size:clamp(22px,5vw,32px);
+    color:var(--cream); text-align:center; opacity:0; pointer-events:none;
+    transition:opacity 1s ease, transform 1s ease; max-width:80vw;
+  }
+  .hug-msg.show{ opacity:1; transform:translate(-50%,-50%); }
+
+  /* CLOSING */
+  .closing{
+    text-align:center; padding:80px 28px 140px;
+  }
+  .closing h2{ font-family:'Fraunces',serif; font-style:italic; font-weight:400; font-size:clamp(30px,6vw,46px); margin-bottom:22px; }
+  .closing p{ color:var(--periwinkle); font-size:15.5px; max-width:440px; margin:0 auto; line-height:1.75; }
+  .closing .from{ margin-top:34px; font-family:'Fraunces',serif; font-size:18px; color:var(--gold-soft); }
+  .closing .date{ margin-top:6px; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.15em; color:var(--periwinkle); opacity:.6; text-transform:uppercase;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<section class="hero">
+  <div class="eyebrow">a little something · just for you</div>
+  <h1>bebe dou<span>your virtual care package</span></h1>
+  <p class="tag">for a day when everything feels a little heavier than usual. open this whenever you need it.</p>
+  <div class="scroll-cue"><span class="line"></span>scroll</div>
+</section>
+
+<section>
+  <div class="note-card">
+    <div class="kicker">on days like this</div>
+    <h2>Hey love, I know today's a heavy one.</h2>
+    <p>I can't be there to hold you right now, but I wanted you to have something that's just for you today — a little corner of the internet made entirely out of us.</p>
+    <p>You don't have to be your most cheerful, most put-together self today. You're allowed to just rest. I've got you either way, and I'm not going anywhere.</p>
+    <p>So take a breath, get comfy, and scroll through this slowly. It's all for you.</p>
+    <div class="signoff">— always yours</div>
+  </div>
+</section>
+
+<section>
+  <div class="gallery-head">
+    <h2>a few of my favourite moments</h2>
+    <p>(out of way too many to count)</p>
+  </div>
+
+  <div class="frame" data-reveal>
+    <img src="images/1.jpeg" alt="Holding hands in the car">
+    <div class="cap">your hand always finds mine, even in the smallest gaps</div>
+  </div>
+
+  <div class="frame" data-reveal>
+    <img src="images/2.jpeg" alt="Silly kissy faces in the car">
+    <div class="cap">us being ridiculous, my favourite version of us</div>
+  </div>
+
+  <div class="frame" data-reveal>
+    <img src="images/3.jpeg" alt="Her smiling in the car">
+    <div class="cap">this exact smile could fix any bad day</div>
+  </div>
+
+  <div class="frame" data-reveal>
+    <img src="images/4.jpeg" alt="Kissing her cheek in the forest">
+    <div class="cap">quiet forest, loud heart</div>
+  </div>
+
+  <div class="frame" data-reveal>
+    <img src="images/5.jpeg" alt="Close together outdoors">
+    <div class="cap">this close is where I want to stay</div>
+  </div>
+</section>
+
+<section>
+  <div class="reasons-head">
+    <h2>a few reasons, out of endless</h2>
+    <p>tap each one open</p>
+  </div>
+  <div class="reason-list">
+    <div class="reason" data-reason>
+      <div class="r-top">
+        <span class="num">01</span>
+        <span class="r-title">you're my favourite way to spend time</span>
+        <span class="r-plus">+</span>
+      </div>
+      <div class="r-body">Doesn't matter if we're doing something exciting or just sitting in the car with the windows down going nowhere in particular — time with you is always the best part of my day. I never get bored of you, not even close.</div>
+    </div>
+    <div class="reason" data-reason>
+      <div class="r-top">
+        <span class="num">02</span>
+        <span class="r-title">I could admire you for hours</span>
+        <span class="r-plus">+</span>
+      </div>
+      <div class="r-body">The way you laugh at your own jokes before you finish telling them, the face you make when you're concentrating, how you look in every single photo I have of you — I notice all of it, all the time. You're the most beautiful thing in every room you're in.</div>
+    </div>
+    <div class="reason" data-reason>
+      <div class="r-top">
+        <span class="num">03</span>
+        <span class="r-title">you've always been my number one</span>
+        <span class="r-plus">+</span>
+      </div>
+      <div class="r-body">Every time I've needed someone in my corner, you've been there before I even had to ask. You believe in me on days I don't believe in myself. Today, let me return even a fraction of that.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="comfort">
+    <h2>for today specifically</h2>
+    <p class="sub">small things I wish I could hand you right now</p>
+    <div class="comfort-grid">
+      <div class="comfort-item"><span class="ic">🫖</span><div class="txt"><strong>something warm</strong><span>a hot water bottle or warm blanket, and permission to not move for a while</span></div></div>
+      <div class="comfort-item"><span class="ic">🍫</span><div class="txt"><strong>your favourite snack</strong><span>whatever you're craving today, no questions asked</span></div></div>
+      <div class="comfort-item"><span class="ic">🛋️</span><div class="txt"><strong>zero plans</strong><span>lie down, watch something easy, rest without guilt</span></div></div>
+      <div class="comfort-item"><span class="ic">📞</span><div class="txt"><strong>me, one call away</strong><span>if you want company, or just someone to sit quietly with you on the phone</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="hug-wrap">
+  <h2>need a hug right now?</h2>
+  <p>press this. I mean it.</p>
+  <button class="hug-btn" id="hugBtn">send me a hug</button>
+</div>
+
+<div class="glow" id="glow"></div>
+<div class="hug-msg" id="hugMsg">sending you the biggest, warmest hug right now 🤍<br>I've got you.</div>
+
+<section class="closing">
+  <h2>come back to this anytime</h2>
+  <p>Today, tomorrow, or any random Tuesday you need reminding — this little page and everything in it isn't going anywhere. Feel better soon, my love. I'm right here.</p>
+  <div class="from">yours, always</div>
+  <div class="date">made with care · for bebe dou</div>
+</section>
+
+<script>
+  // reveal on scroll
+  const frames = document.querySelectorAll('[data-reveal]');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target);} });
+  },{threshold:.2});
+  frames.forEach(f=>io.observe(f));
+
+  // reasons accordion
+  document.querySelectorAll('[data-reason]').forEach(r=>{
+    r.addEventListener('click', ()=> r.classList.toggle('open'));
+  });
+
+  // hug button
+  const btn = document.getElementById('hugBtn');
+  const glow = document.getElementById('glow');
+  const msg = document.getElementById('hugMsg');
+  let active = false;
+  btn.addEventListener('click', ()=>{
+    if(active) return;
+    active = true;
+    glow.classList.add('show');
+    msg.classList.add('show');
+    setTimeout(()=>{ glow.classList.remove('show'); msg.classList.remove('show'); active=false; }, 3600);
+  });
+</script>
+
+</body>
+</html>
